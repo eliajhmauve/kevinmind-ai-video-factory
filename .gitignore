@@ -1,0 +1,12 @@
+# 金鑰與個人設定：絕對不要 commit
+.env
+.env.*
+!.env.example
+# 產出物
+out/
+*.mp4
+*.wav
+*.mp3
+__pycache__/
+*.pyc
+.claude/

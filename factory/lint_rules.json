@@ -1,0 +1,38 @@
+{
+  "_說明": "腳本檢查規則。數字都可以改成你自己的頻道習慣。",
+  "segment_chars": [8, 30],
+  "long_sentence": 38,
+  "hook_max_chars": 16,
+  "big_max_chars": 6,
+  "big_count": [2, 4],
+  "chars_per_second": 5.4,
+  "total_seconds": [25, 90],
+  "warmup_openers": ["大家好", "哈囉", "嗨大家", "今天要跟大家", "今天來跟大家", "歡迎回到"],
+  "bait_endings": ["你覺得呢", "你怎麼看", "留言告訴我你的想法"],
+  "banned": [
+    {
+      "id": "ai-buzz",
+      "level": "error",
+      "why": "AI 套話，聽起來像機器寫的",
+      "words": ["顛覆", "革命性", "改變遊戲規則", "賦能", "無縫", "一站式", "不容錯過"]
+    },
+    {
+      "id": "empty-adj",
+      "level": "warn",
+      "why": "空泛形容詞，換成數字或具體做法",
+      "words": ["非常強大", "超級好用", "效率爆表", "神器"]
+    },
+    {
+      "id": "filler",
+      "level": "warn",
+      "why": "填充詞，刪掉意思不變",
+      "words": ["其實呢", "基本上", "那麼接下來", "話不多說"]
+    },
+    {
+      "id": "dash",
+      "level": "warn",
+      "why": "破折號念不出來，改成逗號或拆句",
+      "words": ["——", "—"]
+    }
+  ]
+}

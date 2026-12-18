@@ -1,0 +1,29 @@
+name: 檢查
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 單元測試
+        run: python -m unittest discover -s tests -v
+      - name: 金鑰與檔案檢查
+        run: python tools/check.py
+      - name: 離線跑一次完整產線（Linux）
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          python factory.py demo
