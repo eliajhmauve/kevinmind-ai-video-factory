@@ -112,7 +112,8 @@ python tools/check.py
 ```
 
 `tools/check.py` 會擋下 `.env`、常見的金鑰格式和不該上傳的檔案（影片、客戶資料）。
-推到 GitHub 後，`.github/workflows/ci.yml` 也會在 Windows 和 Linux 自動再跑一次。
+推到 GitHub 後，`.github/workflows/ci.yml` 會在 Windows 和 Linux 自動再跑一次，
+並用 [gitleaks](https://github.com/gitleaks/gitleaks) 掃過整個 git 歷史，找有沒有不小心 commit 過的金鑰。
 
 **金鑰只放 `.env`，永遠不要寫進程式或 commit。**
 
